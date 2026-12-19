@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1>URL shortener</h1>
+  <% if (locals.id) { %>
+    <h4> URL Generated : http://localhost:8001/<%= id %></h4>
+  <% } %>
 
   <div>
     <form action="/url" method="post">
@@ -15,6 +18,59 @@
       <button type="submit">Generate</button>
     </form>
   </div>
+
+  
+<div>
+  <% if (locals.urls && urls.length > 0) { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Sr no.</th>
+          <th>Short ID</th>
+          <th>Redirect</th>
+          <th>Clicks</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% urls.forEach((url, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= url.shortId %></td>
+            <td><%= url.redirectUrl %></td>
+            <td><%= url.visitHistory.length %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <p>No URLs generated yet.</p>
+  <% } %>
+</div>
+
+  <!-- <div>
+    <% if (locals.urls) { %>
+      <table>
+        <thead>
+          <th>Sr no.</th>
+          <th>Short id</th>
+          <th>Redirect</th>
+          <th>Click</th>
+        </thead>
+        <tbody>
+          <% urls.forEach( (url , index) => { %>
+           <tr>
+            <td><%=index + 1 %></td> 
+           <td><%=url.shortId %></td>
+           <td><%=url.redirectUrl %></td>
+           <td><%=url.visitHistory.length %></td>
+           </tr>
+          <% }) %>
+        </tbody>
+      </table>
+     
+    <% } %>
+  </div> -->
   
 </body>
 </html>
