@@ -1,76 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>home</title>
-</head>
-<body>
-  <h1>URL shortener</h1>
-  <% if (locals.id) { %>
-    <h4> URL Generated : http://localhost:8001/<%= id %></h4>
-  <% } %>
+  <title>URL Shortener</title>
 
-  <div>
-    <form action="/url" method="post">
-      <label for="">Enter original url</label>
-      <input type="text" name= "url" placeholder="https://example/something.com">
-      <button type="submit">Generate</button>
-    </form>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 50px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 38px;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .header h1 span {
+      color: #38bdf8;
+    }
+
+    .header p {
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+      font-size: 21px;
+      margin-bottom: 20px;
+      color: #f1f5f9;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      outline: none;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .generated {
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px solid #075985;
+      background: rgba(2, 132, 199, 0.12);
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .generated p {
+      color: #7dd3fc;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .generated a {
+      color: #bae6fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .generated a:hover {
+      text-decoration: underline;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+
+    th {
+      background: #0f172a;
+      color: #7dd3fc;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 16px;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr {
+      transition: background 0.2s;
+    }
+
+    tbody tr:hover {
+      background: #273449;
+    }
+
+    .short-id {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .click-count {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px;
+      color: #94a3b8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 35px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 14px;
+      }
+
+      .header h1 {
+        font-size: 29px;
+      }
+
+      .card {
+        padding: 20px 15px;
+      }
+
+      .form-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <h1>Link<span>ify.</span></h1>
+      <p>Shorten your long URLs. Track every click.</p>
+    </header>
+
+    <div class="card">
+      <h2>Create a short link</h2>
+
+      <form action="/url" method="post">
+        <div class="form-group">
+          <input
+            type="text"
+            name="url"
+            placeholder="https://example.com/something"
+            required
+          >
+          <button type="submit">Generate Link →</button>
+        </div>
+      </form>
+
+      <% if (locals.id) { %>
+        <div class="generated">
+          <p>Your short URL is ready!</p>
+          <a href="http://localhost:8001/<%= id %>" target="_blank">
+            http://localhost:8001/<%= id %>
+          </a>
+        </div>
+      <% } %>
+
+    </div>
+
+    <div class="card">
+      <h2>Overall Statistics</h2>
+
+      <div class="table-wrapper">
+        <% if (locals.urls && urls.length > 0) { %>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Sr no.</th>
+                <th>Short ID</th>
+                <th>Redirect URL</th>
+                <th>Total Clicks</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% urls.forEach((url, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td class="short-id"><%= url.shortId %></td>
+                  <td><%= url.redirectUrl %></td>
+                  <td>
+                    <span class="click-count">
+                      <%= url.visitHistory.length %>
+                    </span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+
+        <% } else { %>
+
+          <div class="empty">
+            <p>No URLs generated yet.</p>
+          </div>
+
+        <% } %>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Built with Node.js, Express & MongoDB
+    </footer>
+
   </div>
 
-  
-<div>
-  <% if (locals.urls && urls.length > 0) { %>
-    <table>
-      <thead>
-        <tr>
-          <th>Sr no.</th>
-          <th>Short ID</th>
-          <th>Redirect</th>
-          <th>Clicks</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <% urls.forEach((url, index) => { %>
-          <tr>
-            <td><%= index + 1 %></td>
-            <td><%= url.shortId %></td>
-            <td><%= url.redirectUrl %></td>
-            <td><%= url.visitHistory.length %></td>
-          </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  <% } else { %>
-    <p>No URLs generated yet.</p>
-  <% } %>
-</div>
-
-  <!-- <div>
-    <% if (locals.urls) { %>
-      <table>
-        <thead>
-          <th>Sr no.</th>
-          <th>Short id</th>
-          <th>Redirect</th>
-          <th>Click</th>
-        </thead>
-        <tbody>
-          <% urls.forEach( (url , index) => { %>
-           <tr>
-            <td><%=index + 1 %></td> 
-           <td><%=url.shortId %></td>
-           <td><%=url.redirectUrl %></td>
-           <td><%=url.visitHistory.length %></td>
-           </tr>
-          <% }) %>
-        </tbody>
-      </table>
-     
-    <% } %>
-  </div> -->
-  
 </body>
 </html>
