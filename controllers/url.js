@@ -23,6 +23,7 @@ async function handleGenerateShortId(req, res) {
     shortId: shortId,
     redirectUrl,
     visitHistory: [],
+    createdby : req.user._id,
   });
   return res.redirect(`/?id=${shortId}`);
 }
