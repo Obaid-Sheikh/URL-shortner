@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Signup</title>
-</head>
-<body>
-  <h1> this is Signup</h1>
-  
-  <form action="/user" method="post">
-    <label> Username </label>
-    <input type="text" required name = "name">
-    <label> Email </label>
-    <input type="text" required name = "name">
-    <label> Password </label>
-    <input type="text" required name = "name">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+  </head>
+  <body>
+    <h1>this is Signup</h1>
 
-    <button type="submit"> Sign up </button>
-  </form>
+    <form action="/user" method="post">
+      <label>Username</label>
+      <input type="text" required name="name" />
 
-</body>
+      <label>Email</label>
+      <input type="email" required name="email" />
+
+      <label>Password</label>
+      <input type="password" required name="password" />
+
+      <button type="submit">Sign up</button>
+    </form>
+  </body>
 </html>
