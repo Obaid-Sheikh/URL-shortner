@@ -1,5 +1,4 @@
 const User = require("../models/user");
-const { v4 :uuidv4 } = require("uuid")
 const { setUser } = require("../services/auth")
 
 async function handleUserSignup(req, res) {
@@ -11,6 +10,9 @@ async function handleUserSignup(req, res) {
       password,
     });
 
+    const token = setuser(user);
+    res.cookie("uid" , token)
+
     return res.redirect("/");
   } catch(err) {
     console.log("Signup Failed:" , err.message);
@@ -18,17 +20,35 @@ async function handleUserSignup(req, res) {
   }
 }
 
-async function handleUserLogin(req, res) {
-    const {  email, password } = req.body;
-    const user = await User.findOne({ email ,password })
-    if(!user) return res.render("login" , {
-      error : "invalid Email and password ",
-    })
+// async function handleUserLogin(req, res) {
+//     const {  email, password } = req.body;
+//     const user = await User.findOne({ email ,password })
+//     if(!user) return res.render("login" , {
+//       error : "invalid Email and password ",
+//     })
 
-    const token = setUser( user )
-    res.cookie("uid" , token)
+//     const token = setUser( user )
+//     res.cookie("uid" , token)
     
-    return res.redirect("/")
+//     return res.redirect("/")
+// }
+
+async function handleUserLogin(req, res) {
+  const { email, password } = req.body;
+
+  const user = await User.findOne({ email, password });
+
+  if (!user) {
+    return res.status(401).render("login", {
+      error: "Invalid email or password"
+    });
+  }
+
+  const token = setUser(user);
+
+  res.cookie("uid", token);
+
+  return res.redirect("/");
 }
 
 

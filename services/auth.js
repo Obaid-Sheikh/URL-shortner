@@ -1,4 +1,5 @@
 const sessionIdToUserMap = new Map();
+const jwt = require("jsonwebtoken");
 const secret = "obee123 "
 
 function setUser(id, user) {
@@ -7,7 +8,6 @@ function setUser(id, user) {
     email : user.email
   } , secret)
 
-  sessionIdToUserMap.set(id, user);
 }
 
 function getUser(token) {
