@@ -26,7 +26,6 @@ async function handleUserSignup(req, res) {
 //     if(!user) return res.render("login" , {
 //       error : "invalid Email and password ",
 //     })
-
 //     const token = setUser( user )
 //     res.cookie("uid" , token)
     
@@ -48,7 +47,7 @@ async function handleUserLogin(req, res) {
 
   res.cookie("uid", token);
 
-  return res.redirect("/");
+  return res.json({ token });
 }
 
 
