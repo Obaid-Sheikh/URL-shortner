@@ -4,14 +4,14 @@ const { setUser } = require("../services/auth")
 async function handleUserSignup(req, res) {
   try {
     const { name, email, password } = req.body;
-    await User.create({
+    const user = await User.create({
       name,
       email,
       password,
     });
 
-    const token = setuser(user);
-    res.cookie("uid" , token)
+    const token = setUser(user);
+    res.cookie("token" , token)
 
     return res.redirect("/");
   } catch(err) {
@@ -44,12 +44,10 @@ async function handleUserLogin(req, res) {
   }
 
   const token = setUser(user);
-
-  res.cookie("uid", token);
-
-  return res.json({ token });
+  res.cookie("token", token);
+  return res.redirect("/");
 }
-
+ 
 
 
 module.exports = {

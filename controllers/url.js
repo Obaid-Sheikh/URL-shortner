@@ -28,6 +28,7 @@ async function handleGenerateShortId(req, res) {
   return res.redirect(`/?id=${shortId}`);
 }
 
+
 // analytics part
 async function handleGetAnalytics(req, res) {
   const shortId = req.params.shortId;
